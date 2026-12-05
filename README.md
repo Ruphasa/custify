@@ -28,10 +28,11 @@ Script ini otomatis akan:
 * **LiquidMusic** ([fraustiz/LiquidMusic](https://github.com/fraustiz/LiquidMusic)) — Desain bergaya Apple Music / iOS dengan *frosted & liquid glass*, *floating pill player*, warna aksen dinamis dari sampul album, serta tombol pengaturan langsung di dalam aplikasi.
 
 ### Ekstensi
+* **Custify Shuffle+** (`custify-shuffle+.js`) — Algoritma acak murni Fisher-Yates tanpa bias, sekaligus **mengganti tombol Shuffle bawaan di playbar** agar langsung memakai Shuffle+ (plus menu klik kanan playlist/album/artis).
 * **Spicy Lyrics** ([Spikerko/spicy-lyrics](https://github.com/Spikerko/spicy-lyrics)) — Lirik karaoke per kata, animasi halus, latar dinamis, romanisasi, dan fallback otomatis ke Apple Music / Spotify.
 * **Sleep Timer Updated** ([Kamiloo13/spicetify-extensions](https://github.com/Kamiloo13/spicetify-extensions)) — Timer tidur (*auto-pause*) di pemutar desktop.
 * **Song Stats** ([rxri/spicetify-extensions](https://github.com/rxri/spicetify-extensions)) — Menampilkan detail statistik & karakter audio lagu (klik kanan lagu → *View Song Stats*).
-* **Ekstensi bawaan Spicetify:** `shuffle+.js`, `fullAppDisplay.js`, `keyboardShortcut.js`, `trashbin.js`.
+* **Ekstensi bawaan Spicetify:** `fullAppDisplay.js`, `keyboardShortcut.js`, `trashbin.js`.
 
 ### Custom Apps
 * **Marketplace** — Browse dan pasang tema, ekstensi, atau CSS snippet tambahan langsung di dalam Spotify.

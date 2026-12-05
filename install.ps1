@@ -185,6 +185,7 @@ foreach ($file in $themeFiles) {
 }
 
 $customExtFiles = @(
+    'Extensions\custify-shuffle+.js',
     'Extensions\spicy-lyrics.js',
     'Extensions\sleep-timer-updated.js',
     'Extensions\songstats.js'
@@ -203,14 +204,15 @@ Write-Step "Mengatur konfigurasi Spicetify..."
 & $spicetifyExe config custom_apps spicetify-marketplace- -q
 & $spicetifyExe config custom_apps marketplace
 & $spicetifyExe config custom_apps new-releases
+& $spicetifyExe config extensions shuffle+.js- -q
 
 $extensionsToEnable = @(
+    'custify-shuffle+.js',
     'spicy-lyrics.js',
     'sleep-timer-updated.js',
     'songstats.js',
     'fullAppDisplay.js',
     'keyboardShortcut.js',
-    'shuffle+.js',
     'trashbin.js'
 )
 foreach ($ext in $extensionsToEnable) {
