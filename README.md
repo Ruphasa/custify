@@ -1,6 +1,6 @@
 # Custify
 
-Setup **Spotify Desktop + Spicetify** siap pakai untuk Windows — tampilan bergaya Apple Music dengan efek *liquid/frosted glass*, lirik karaoke sinkronisasi per kata, dan ekstensi pilihan, bisa dipasang dengan **1 perintah PowerShell**.
+Setup **Spotify Desktop + Spicetify** siap pakai untuk **Windows & Linux** — tampilan bergaya Apple Music dengan efek *liquid/frosted glass*, lirik karaoke sinkronisasi per kata, dan ekstensi pilihan, bisa dipasang dengan **1 perintah**.
 
 ---
 
@@ -19,6 +19,58 @@ Script ini otomatis akan:
 2. Menginstal **Spicetify CLI** dan **Spicetify Marketplace**.
 3. Memasang tema **LiquidMusic** (`color_scheme = auto`, mengikuti mode Terang/Gelap Windows).
 4. Mengaktifkan seluruh ekstensi dan custom app di bawah ini, lalu langsung menjalankan `spicetify backup apply`.
+
+---
+
+## Install Cepat (Linux)
+
+> **Butuh:** user biasa (**bukan root**), `sudo`, `curl`, `unzip`, dan sesi desktop (X11/Wayland). Spotify **Flatpak/Snap tidak didukung** Spicetify — uninstall dulu kalau ada.
+
+**Arch / Manjaro** (Spotify diambil dari AUR, otomatis lewat `yay`/`paru`):
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/Ruphasa/custify/main/install.sh)
+```
+
+**Debian / Ubuntu** (repo resmi Spotify ditambahkan otomatis):
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/Ruphasa/custify/main/install.sh)
+```
+
+**Distro lain** (Fedora, openSUSE, dll.): install **Spotify Desktop resmi** dulu, lalu:
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/Ruphasa/custify/main/install.sh) --skip-spotify
+```
+
+Opsi tambahan:
+
+| Opsi | Fungsi |
+| --- | --- |
+| `--skip-spotify` | Jangan install Spotify, pakai yang sudah terpasang |
+| `--no-launch` | Jangan buka Spotify setelah selesai |
+| `-h`, `--help` | Bantuan |
+
+Script Linux melakukan hal yang sama seperti versi Windows: install **Spotify Desktop**, ambil alih kepemilikan folder Spotify (`sudo chown`) agar bisa di-patch, install **Spicetify CLI** + **Marketplace**, pasang tema **LiquidMusic** & semua ekstensi, lalu `spicetify backup apply`.
+
+Setelah Spotify update lewat package manager, cukup jalankan ulang:
+
+```bash
+spicetify backup apply
+```
+
+Kalau update paket mengembalikan folder Spotify ke `root`:
+
+```bash
+sudo chown -R "$USER" /opt/spotify && spicetify backup apply
+```
+
+Mengembalikan ke Spotify standar:
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/Ruphasa/custify/main/uninstall.sh)
+```
 
 ---
 
@@ -50,7 +102,7 @@ Script ini otomatis akan:
    * Buka **Settings** → **Startup and window behavior** → aktifkan **"Close button should minimize Spotify to the tray"** / **"Minimize to system tray"**.
 4. **Kustomisasi Tampilan LiquidMusic:**
    * Klik tombol **LiquidMusic** di bar atas (atau **Foto Profil → LiquidMusic**) untuk mengatur gaya kaca (*Frosted / Liquid / Clear*), latar (*Blur / Fluid / Animated*), posisi kontrol, dan tema *Dark / Light*.
-   * *(Pastikan **Transparency effects** di Windows Settings → Personalization → Colors aktif agar efek kaca tampil maksimal).*
+   * *(Windows: pastikan **Transparency effects** di Settings → Personalization → Colors aktif. Linux: efek transparansi langsung jalan di X11/Wayland; kalau tampilan terasa berat, matikan *Blur/Fluid* di menu LiquidMusic.)*
 
 ---
 
@@ -62,12 +114,22 @@ Jika suatu saat aplikasi Spotify melakukan update dan tampilan kembali standar, 
 spicetify backup apply
 ```
 
+Di Linux, perintahnya sama (`spicetify backup apply`); kalau muncul error permission, jalankan `sudo chown -R "$USER" /opt/spotify` dulu.
+
 ---
 
 ## Mengembalikan ke Spotify Standar (Uninstall Patch)
 
+Windows:
+
 ```powershell
 irm https://raw.githubusercontent.com/Ruphasa/custify/main/uninstall.ps1 | iex
+```
+
+Linux:
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/Ruphasa/custify/main/uninstall.sh)
 ```
 
 ---

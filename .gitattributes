@@ -1,0 +1,2 @@
+# Skrip shell harus tetap LF, kalau tidak akan gagal di Linux/WSL.
+*.sh text eol=lf
